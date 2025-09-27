@@ -1,7 +1,10 @@
 #include <iostream>
 #include <cstdlib>
 
+
 using namespace std;
+
+
 int main ()
 {
     int opcion,rows1,columns1,rows2,columns2;
@@ -23,6 +26,7 @@ int main ()
         
         case 1: {
 
+            cout<<"---------------Suma de Matriz---------------\n\n";
             cout<<"Ingrese el numero de filas de la primera Matriz :\n";
             cin>>rows1;
             cout<<"Ingrese el numero de columnas de la primera Matriz :\n";
@@ -50,7 +54,6 @@ int main ()
                 cout<<"\n";
             }
             
-            cout<<"---------------Suma de Matriz---------------\n\n";
             cout<<"Ingrese el numero de filas de la segunda Matriz :\n";
             cin>>rows2;
             cout<<"Ingrese el numero de columnas de la segunda Matriz :\n";
@@ -58,7 +61,7 @@ int main ()
 
             if (rows1!=rows2||columns1!=columns2)
             {
-                cout<<"X error las matrices deben tener el mismo tamaño para sumarse\n";
+                cout<<"Error: las matrices deben tener el mismo tamaño para sumarse\n";
                 break;
             }
             
@@ -70,15 +73,15 @@ int main ()
             {
                 for (int j = 0; j < columns2; j++)
                 {
-                    cout<<"Ingrese los numeros de la primera Matriz son:["<< i + 1<< "," << j + 1 << "]:";
+                    cout<<"Ingrese los numeros de la segunda Matriz:["<< i + 1<< "," << j + 1 << "]:";
                     cin>> matrixx [i][j];
                 }
                 
             }
             
-            for (int i = 0; i < rows1; i++)
+            for (int i = 0; i < rows2; i++)
             {
-                for (int j = 0; j < columns1; j++)
+                for (int j = 0; j < columns2; j++)
                 {
                     sumatrix [i][j] = matrix [i][j] + matrixx [i][j];
                 }
@@ -111,8 +114,10 @@ int main ()
                 cout<<"\n";
             }
             
-    }
+    
             break;
+
+        }
 
         case 2: {
 
@@ -121,48 +126,160 @@ int main ()
             cin>>rows1;
             cout<<"Ingrese el numero de columnas de la Matriz :\n";
             cin>>columns1;
+
+            int matrix [rows1] [columns1];
+
+            for (int i = 0; i < rows1; i++) 
+            {
+                for (int j = 0; j < columns1; j++) 
+                {
+                    cout<<"Ingrese los datos de la matriz ["<<i+1<<","<<j+1<<"]: ";
+                    cin>>matrix[i][j];
+                }
+            }
+
+            cout << "La transpuesta es:\n";
+            for (int j = 0; j < columns1; j++)
+            {
+                for (int i = 0; i < rows1; i++)
+                {
+                    cout << matrix[i][j] << "\t";
+                }
+                cout << "\n";
+            }
             
             break;    
-          
-        case 3: {
-            
         }
+        case 3: {
+
+            cout<<"---------------Multiplicacion de dos Matrices---------------\n\n";
+            cout<<"Ingrese el numero de filas de la primera matriz:\n";
+            cin>>rows1;
+            cout<<"Ingrese el numero columnas de la primera matriz:\n";
+            cin>>columns1;
+
+            int matrix [rows1] [columns1];
+
+            
+            for (int i = 0; i < rows1; i++) 
+            {
+                for (int j = 0; j < columns1; j++) 
+                {
+                    cout<<"Ingrese los numeros de la primera Matriz ["<<i+1<<","<<j+1<<"]: ";
+                    cin>>matrix[i][j];
+                }
+            }
+
+            for (int i = 0; i < rows1; i++)
+
+            {
+                for (int j = 0; j < columns1; j++)
+                {
+                    cout<< matrix [i][j]<<"\t";
+                }
+                
+                cout<<"\n";
+            }
+
+            cout<<"Ingrese el numero filas de la segunda matriz:\n";
+            cin>>rows2;
+            cout<<"Ingrese el numero columnas de la segunda matriz:\n";
+            cin>>columns2;
+
+            int matrixx [rows2] [columns2];
+            int multimatrix [rows1][columns1];
+
+            if (columns1 != rows2) {
+                cout<<"Error: No se pueden multiplicar esas matrices.\n";
+                break;
+            }
+
+            for (int i = 0; i < rows2; i++) {
+                for (int j = 0; j < columns2; j++) {
+                    cout<<"Ingrese los numeros de la segunda Matriz["<<i+1<<","<<j+1<<"]: ";
+                    cin>>matrixx[i][j];
+                }
+            }
+
+            for (int i = 0; i < rows2; i++)
+
+            {
+                for (int j = 0; j < columns2; j++)
+                {
+                    cout<< matrixx [i][j]<<"\t";
+                }
+                
+                cout<<"\n";
+            }
+
+
+            for (int i = 0; i < rows1; i++) {
+                for (int j = 0; j < columns2; j++) {
+                    multimatrix[i][j] = 0;
+                    for (int k = 0; k < columns1; k++) {
+                        multimatrix[i][j] += matrix[i][k] * matrixx[k][j];
+                    }
+                }
+            }
+
+            cout<<"La multiplicacion de las dos matrices son es:\n";
+
+            for (int i = 0; i < rows1; i++)
+
+            {
+                for (int j = 0; j < columns1; j++)
+                {
+                    cout<< matrix [i][j]<<"\t";
+                }
+                
+                cout<<"\n";
+            }
+            
+            for (int i = 0; i < rows1; i++) {
+                for (int j = 0; j < columns2; j++) {
+                    cout<<multimatrix[i][j]<<"\t";
+                }
+                cout<<"\n";
+            }
+            
             break;
+
+        }    
         
         case 4: {
             
-        }
+        
             break;
+
+        }
         
         case 5: {
             
-        }
+        
             break;   
 
-        
-        case 6:{
-
         }
+
+        case 6:{
         
             break;
+           
+        }    
          
-        case 7:
+        case 7: {
 
         cout<<"Saliendo del programa\n";
         system ("cls");
         return 0;
 
-    }
-        break;
-
-    
+        }
 
         default:
 
             cout<<"La opcion ingresada es incorrecta.\n";
-}    
+        }    
         
-    } while (opcion!=1||opcion!=2||opcion!=3||opcion!=4||opcion!=5||opcion!=6||opcion!=7||opcion!=8||opcion!=9);
+    } while (opcion!=7);
 
     return 0;
 }
