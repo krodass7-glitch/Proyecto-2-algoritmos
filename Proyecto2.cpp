@@ -1,13 +1,15 @@
 #include <iostream>
 #include <cstdlib>
-
+#include <string.h>
+#include <algorithm>
 
 using namespace std;
 
 
 int main ()
 {
-    int opcion,rows1,columns1,rows2,columns2;
+    int opcion,rows1,columns1,rows2,columns2,contador;
+    string cadena;
 
     do
     {
@@ -248,19 +250,60 @@ int main ()
         
         case 4: {
             
-        
+            cout<<"Ingrese una cadena: ";
+            cin.ignore();
+            getline(cin, cadena);
+
+            contador = 1;
+
+            for (int i = 0; i < cadena.length(); i++) {
+                if (cadena[i] == ' ') {
+                    contador++;
+                }
+            }
+
+            cout<<"La cadena tiene "<<contador<<" palabras.\n";
+
             break;
 
         }
         
         case 5: {
+
+            cout<<"Ingrese una cadena: ";
+            cin.ignore();
+            getline(cin, cadena);
+
+            sort(cadena.begin(), cadena.end());
+            cout<<"Cadena ordenada: "<<cadena<<"\n";
             
-        
             break;   
 
         }
 
         case 6:{
+
+            cout<<"Ingrese una cadena: ";
+            cin.ignore();
+            getline(cin, cadena);
+
+            int inicio = 0;
+            int fin = cadena.length() - 1;
+            bool esPalindromo = true;
+
+            while (inicio < fin) {
+                if (cadena[inicio] != cadena[fin]) {
+                    esPalindromo = false;
+                    break;
+                }
+                inicio++;
+                fin--;
+            }
+
+            if (esPalindromo)
+                cout<<"La cadena es un palindromo.\n";
+            else
+                cout<<"La cadena no es un palindromo.\n";
         
             break;
            
