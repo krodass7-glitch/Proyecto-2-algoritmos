@@ -250,6 +250,7 @@ int main ()
         
         case 4: {
             
+            cout<<"---------------Contar palabras de una cadena---------------\n\n";
             cout<<"Ingrese una cadena: ";
             cin.ignore();
             getline(cin, cadena);
@@ -270,6 +271,7 @@ int main ()
         
         case 5: {
 
+            cout<<"---------------Ordenar las letras de una cadena---------------\n\n";
             cout<<"Ingrese una cadena: ";
             cin.ignore();
             getline(cin, cadena);
@@ -283,6 +285,7 @@ int main ()
 
         case 6:{
 
+            cout<<"---------------Verificar un polindromo---------------\n\n";
             cout<<"Ingrese una cadena: ";
             cin.ignore();
             getline(cin, cadena);
